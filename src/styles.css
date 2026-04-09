@@ -1,0 +1,169 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  background-color: #050505;
+  color: white;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.app-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: all 0.5s ease;
+}
+
+.message-container {
+  max-width: 90%;
+  width: 500px;
+  z-index: 10; /* Asegura que esté por encima de todo */
+}
+
+/* --- EFECTOS NEÓN TURQUESA --- */
+.neon-text {
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 20px #008b8b;
+  letter-spacing: 1px;
+}
+
+.message-container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* --- INSTRUCCIONES --- */
+.instructions {
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: left;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.instructions p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.instructions ul {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions li {
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.highlight-headphone {
+  background: rgba(0, 255, 255, 0.15);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 255, 255, 0.6);
+  box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+/* --- ICONOS --- */
+.icon {
+  width: 28px;
+  height: 28px;
+  fill: #00ffff;
+  filter: drop-shadow(0 0 5px #00ffff);
+  flex-shrink: 0;
+}
+
+/* --- BOTÓN NEÓN --- */
+.neon-btn {
+  background: transparent;
+  color: #00ffff;
+  border: 2px solid #00ffff;
+  padding: 14px 28px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 0 10px #00ffff, inset 0 0 10px rgba(0, 255, 255, 0.5);
+  text-shadow: 0 0 5px #00ffff;
+  width: 100%;
+}
+
+.neon-btn:hover {
+  background: #00ffff;
+  color: #050505;
+  box-shadow: 0 0 25px #00ffff, inset 0 0 15px #00ffff;
+  text-shadow: none;
+}
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+/* --- CANVAS Y ANIMACIONES --- */
+.canvas-container {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.fade-in {
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Efecto Apagado TV */
+.tv-off {
+  animation: tv-turn-off 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes tv-turn-off {
+  0% {
+    transform: scale(1, 1) translate3d(0, 0, 0);
+    filter: brightness(1);
+  }
+  60% {
+    transform: scale(1, 0.001) translate3d(0, 0, 0);
+    filter: brightness(10);
+  }
+  100% {
+    transform: scale(0, 0) translate3d(0, 0, 0);
+    filter: brightness(0);
+    background-color: black;
+  }
+}
